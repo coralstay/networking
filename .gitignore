@@ -1,6 +1,7 @@
 /contents/
 /content_data/
 /.opensource/
+/.book-sources/
 practice/**/README.md
 practice/**/assets/
 practice/**/.skeleton/
