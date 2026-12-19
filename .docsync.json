@@ -1,17 +1,29 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "coralstay/networking",
+  "project_type": "learning_track",
   "mode": "archive",
-  "facts_output": "docs/docsync/facts.v1.json",
-  "evidence_output": "docs/docsync/evidence.v1.json",
-  "verification_doc": "docs/docsync/VERIFICATION.md",
-  "legacy_dir": "docs/.legacy",
-  "claim_lint": {
+  "documents": {
+    "mirror_spec": "PROJECT_STRUCTURE.md",
+    "verification": "docs/docsync/VERIFICATION.md"
+  },
+  "not_applicable": {
+    "docs_index": "트랙 루트 README 문서 지도·PROJECT_STRUCTURE.md·PRACTICE_GUIDE.md로 전체 문서를 안내해 별도 docs 색인 파일 없음",
+    "references": "보유 원서(contents/)는 .gitignore 격리 대상이며 공식 출처 허브는 상위 freeride/references에서 통합 관리"
+  },
+  "readme_format": {
     "files": [
       "README.md"
     ],
+    "check_summary_card": true,
+    "check_sections": true,
+    "forbid_heading_emoji": true,
     "check_relative_links": true,
-    "check_make_targets": false,
-    "check_format_spec": true
-  }
+    "check_tables": true,
+    "max_readme_lines": 210
+  },
+  "facts_output": "docs/docsync/facts.v1.json",
+  "evidence_output": "docs/docsync/evidence.v1.json",
+  "verification_doc": "docs/docsync/VERIFICATION.md",
+  "legacy_dir": "docs/.legacy"
 }
