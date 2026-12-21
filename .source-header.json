@@ -1,0 +1,24 @@
+{
+  "include": [
+    "**"
+  ],
+  "exclude": [
+    "**/README.md",
+    "**/CHANGELOG.md",
+    "**/.doctree-track.yaml",
+    "**/PRACTICE_GUIDE.md",
+    "**/PROJECT_STRUCTURE.md",
+    "**/backlog/**",
+    "**/.opensource/**",
+    "**/.book-sources/**",
+    "**/contents/**",
+    "**/content_data/**",
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/venv/**",
+    "**/__pycache__/**",
+    "**/opensource/**",
+    "**/.skeleton/**",
+    "**/practice/**/main.*"
+  ]
+}

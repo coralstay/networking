@@ -1,0 +1,51 @@
+# ---
+# title: ruff-config
+# description: freeride/networking 테스트 스위트용 Ruff 정적 분석·서식·PEP 257 독스트링·타입 힌트 규칙 설정
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-12-12'
+# updated_date: '2026-12-12'
+# ---
+# [왜] 상위 freeride/ruff.toml을 상속할 때 상대 경로 per-file-ignores("tests/**/*.py")가
+#   networking/tests/*.py에 적용되지 않아 필수 source-header YAML 프론트매터가 ERA001로 오탐된다.
+#   저장소 루트에 동일 엄격 규칙의 ruff.toml을 두어 PEP 8·PEP 257·복잡도 게이트를 독립 보장한다.
+#   참고: PEP 8, PEP 257, source-header decision-1, 『읽기 쉬운 코드』 Ch.2–3, 『Code Complete 2』 Ch.7·11.
+# [동작] Python 3.9 타깃, 최대 줄 길이 120, Google docstring 규약, McCabe <=12, 인자 <=7,
+#   tests/**/*.py 대상 source-header ERA001 예외를 적용한다.
+# [확인] ruff check --no-cache tests 및 source-header lint --strict . 통과.
+# [한계] 실행 시 캐시 생성을 막으려면 ruff check --no-cache 옵션을 함께 사용한다.
+
+target-version = "py39"
+line-length = 120
+
+[lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "N",
+    "D",
+    "ANN",
+    "B",
+    "UP",
+    "C90",
+    "SIM",
+    "ARG",
+    "PL",
+    "ERA",
+    "I",
+]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.mccabe]
+max-complexity = 12
+
+[lint.pylint]
+max-args = 7
+
+[lint.per-file-ignores]
+# source-header 프론트매터(`# title: ...`)를 ERA001이 주석 처리된 코드로 오탐한다.
+"tests/**/*.py" = ["ERA001"]
